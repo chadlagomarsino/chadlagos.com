@@ -56,7 +56,7 @@
       }
     </script>
   </head>
-  <body>
+  <body id="top">
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand-link" href="/" aria-label="Chad Lagos home">
@@ -67,18 +67,36 @@
             width="56"
             height="56"
           >
-          <span class="brand-wordmark">Chad Lagos</span>
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a aria-current="page" href="/">Home</a>
           <a href="/consulting/">Consulting</a>
-          <a href="/products/">Products</a>
+          <a href="/products/">Tools</a>
           <a href="/writing/">Writing</a>
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
         </nav>
       </div>
     </header>
+
+
+    <aside class="site-tools" aria-label="Display tools">
+      <button class="tool-button" type="button" data-theme-toggle aria-pressed="false">
+        <strong>◐</strong>
+        <span>Dark</span>
+      </button>
+      <button class="tool-button" type="button" data-font-toggle aria-label="Set font size. Current size: medium.">
+        <strong>Aa</strong>
+        <span>medium</span>
+      </button>
+      <a class="tool-button" href="/writing/#tag-index">
+        <strong>#</strong>
+        <span>Tags</span>
+      </a>
+      <a class="tool-button" href="#top">
+        <strong>↑</strong>
+        <span>Top</span>
+      </a>
+    </aside>
 
     <main class="page-shell">
       <section class="hero section">
@@ -96,7 +114,7 @@
           </p>
           <div class="hero__actions" aria-label="Primary actions">
             <a class="button button--primary" href="/consulting/" data-preview-id="consulting">Work with me &rarr;</a>
-            <a class="button button--secondary" href="/products/" data-preview-id="products">View products &rarr;</a>
+            <a class="button button--secondary" href="/products/" data-preview-id="products">View tools &rarr;</a>
           </div>
         </div>
       </section>
@@ -136,8 +154,8 @@
       <section class="section">
         <div class="container">
           <div class="section-heading">
-            <p class="eyebrow">Products</p>
-            <h2>Products built around learning, privacy, and human judgment.</h2>
+            <p class="eyebrow">Tools</p>
+            <h2>Tools built around learning, privacy, and human judgment.</h2>
           </div>
           <div class="feature-grid">
             <article class="feature-card feature-card--primary">
@@ -188,7 +206,7 @@
             </a>
             <a href="https://slangshot.app/" data-preview-id="slangshot">
               <span>SlangShot</span>
-              <small>Product</small>
+              <small>Tool</small>
             </a>
             <a href="/writing/" data-preview-id="writing">
               <span>Writing</span>
@@ -248,13 +266,12 @@
               width="40"
               height="40"
             >
-            <span class="brand-wordmark">Chad Lagos</span>
-          </a>
+            </a>
           <p>Chad Lagos is the public consulting and product brand of Chad Lagomarsino.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <a href="/consulting/">Consulting</a>
-          <a href="/products/">Products</a>
+          <a href="/products/">Tools</a>
           <a href="/writing/">Writing</a>
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>

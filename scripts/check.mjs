@@ -15,6 +15,7 @@ const requiredFiles = [
   "src/components/EnhancedLink.js",
   "src/components/LinkPreview.js",
   "src/components/PageWindow.js",
+  "src/components/ThemeToolbar.js",
   "src/components/Sidenote.js",
   "src/components/RelatedLinks.js",
   "DEPLOYMENT.md",
@@ -52,7 +53,7 @@ for (const token of requiredTokens) {
   }
 }
 
-const requiredLinks = ["/", "/consulting/", "/products/", "/writing/", "/about/", "/contact/"];
+const requiredLinks = ["/consulting/", "/products/", "/writing/", "/about/", "/contact/"];
 const requiredMeta = [
   'rel="canonical"',
   'rel="apple-touch-icon"',
@@ -67,7 +68,9 @@ const requiredMeta = [
 ];
 const requiredHypertext = [
   'src="/src/components/LinkPreview.js"',
-  'data-preview-id='
+  'data-preview-id=',
+  'class="site-tools"',
+  'data-font-toggle'
 ];
 const semanticZoomFiles = [
   "consulting/index.html",
@@ -82,6 +85,10 @@ for (const [index, html] of routeHtml.entries()) {
 
   if (!html.includes("<footer class=\"site-footer\">")) {
     throw new Error(`Footer is missing in ${routeFiles[index]}.`);
+  }
+
+  if (!html.includes('href="/" aria-label="Chad Lagos home"')) {
+    throw new Error(`Home logo link is missing in ${routeFiles[index]}.`);
   }
 
   for (const link of requiredLinks) {
@@ -121,6 +128,12 @@ for (const file of semanticZoomFiles) {
   if (!html.includes('class="disclosure"')) {
     throw new Error(`Missing disclosure component in ${file}.`);
   }
+}
+
+const writing = await readFile("writing/index.html", "utf8");
+
+if (!writing.includes('id="tag-index"') || !writing.includes('class="tag-chip"')) {
+  throw new Error("Writing tag system is missing.");
 }
 
 console.log("Static checks passed.");

@@ -22,23 +22,41 @@
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="stylesheet" href="/styles/global.css">
   </head>
-  <body>
+  <body id="top">
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand-link" href="/" aria-label="Chad Lagos home">
           <img class="logo-mark" src="/brand/chad-lagos-logo.png" alt="Chad Lagos logo, a maroon and bronze monogram mark" width="56" height="56">
-          <span class="brand-wordmark">Chad Lagos</span>
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="/">Home</a>
           <a href="/consulting/">Consulting</a>
-          <a href="/products/">Products</a>
+          <a href="/products/">Tools</a>
           <a aria-current="page" href="/writing/">Writing</a>
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
         </nav>
       </div>
     </header>
+
+
+    <aside class="site-tools" aria-label="Display tools">
+      <button class="tool-button" type="button" data-theme-toggle aria-pressed="false">
+        <strong>◐</strong>
+        <span>Dark</span>
+      </button>
+      <button class="tool-button" type="button" data-font-toggle aria-label="Set font size. Current size: medium.">
+        <strong>Aa</strong>
+        <span>medium</span>
+      </button>
+      <a class="tool-button" href="/writing/#tag-index">
+        <strong>#</strong>
+        <span>Tags</span>
+      </a>
+      <a class="tool-button" href="#top">
+        <strong>↑</strong>
+        <span>Top</span>
+      </a>
+    </aside>
 
     <main class="page-shell">
       <section class="page-hero section" id="overview">
@@ -72,37 +90,80 @@
             <span class="status-pill">Working note</span>
             <h2>What makes AI ethical?</h2>
             <p>Ethical AI is less a label than a set of visible constraints, accountable choices, and reviewable tradeoffs.</p>
-            <span class="tag-list">Ethical AI · Responsible AI · Judgment</span>
+            <span class="tag-list" aria-label="Tags">
+              <a class="tag-chip" href="#tag-ethical-ai">Ethical AI</a>
+              <a class="tag-chip" href="#tag-responsible-ai">Responsible AI</a>
+              <a class="tag-chip" href="#tag-judgment">Judgment</a>
+            </span>
             <span class="node-related">Related: Privacy-preserving AI, Consulting</span>
           </a>
           <a class="writing-card writing-node" id="privacy-preserving-ai-by-default" href="/writing/privacy-preserving-ai-by-default/" data-preview-id="privacy-preserving-ai-by-default">
             <span class="status-pill">Planned</span>
             <h2>Privacy-preserving AI by default</h2>
             <p>AI systems should minimize data exposure before relying on policy promises.</p>
-            <span class="tag-list">Privacy · Responsible AI · Product Design</span>
+            <span class="tag-list" aria-label="Tags">
+              <a class="tag-chip" href="#tag-privacy">Privacy</a>
+              <a class="tag-chip" href="#tag-responsible-ai">Responsible AI</a>
+              <a class="tag-chip" href="#tag-product-design">Product Design</a>
+            </span>
             <span class="node-related">Related: Consulting, SlangShot</span>
           </a>
           <a class="writing-card writing-node" id="building-tools-that-preserve-learning" href="/writing/tools-that-preserve-learning/" data-preview-id="building-tools-that-preserve-learning">
             <span class="status-pill">Working note</span>
             <h2>Building tools that preserve learning</h2>
             <p>Learning tools should create better feedback loops without short-circuiting the learner's effort.</p>
-            <span class="tag-list">Learning · Product Design · Human Agency</span>
-            <span class="node-related">Related: SlangShot, Products</span>
+            <span class="tag-list" aria-label="Tags">
+              <a class="tag-chip" href="#tag-learning">Learning</a>
+              <a class="tag-chip" href="#tag-product-design">Product Design</a>
+              <a class="tag-chip" href="#tag-human-agency">Human Agency</a>
+            </span>
+            <span class="node-related">Related: SlangShot, Tools</span>
           </a>
           <a class="writing-card writing-node" id="responsible-ai-without-enterprise-theater" href="/writing/#responsible-ai-without-enterprise-theater" data-preview-id="responsible-ai-without-enterprise-theater">
             <span class="status-pill">Draft</span>
             <h2>Responsible AI without enterprise theater</h2>
             <p>Responsible AI should make decisions easier to inspect, not bury teams in process for its own sake.</p>
-            <span class="tag-list">Governance · Responsible AI · Implementation</span>
+            <span class="tag-list" aria-label="Tags">
+              <a class="tag-chip" href="#tag-governance">Governance</a>
+              <a class="tag-chip" href="#tag-responsible-ai">Responsible AI</a>
+              <a class="tag-chip" href="#tag-implementation">Implementation</a>
+            </span>
             <span class="node-related">Related: Consulting, Privacy</span>
           </a>
           <a class="writing-card writing-node" id="ai-tools-that-augment" href="/writing/#ai-tools-that-augment" data-preview-id="ai-tools-that-augment">
             <span class="status-pill">Planned</span>
             <h2>AI tools that augment instead of replace</h2>
             <p>The best AI tools increase human range while keeping judgment, review, and responsibility in view.</p>
-            <span class="tag-list">Automation · Agency · Human-centered AI</span>
-            <span class="node-related">Related: Products, Learning</span>
+            <span class="tag-list" aria-label="Tags">
+              <a class="tag-chip" href="#tag-automation">Automation</a>
+              <a class="tag-chip" href="#tag-agency">Agency</a>
+              <a class="tag-chip" href="#tag-human-centered-ai">Human-centered AI</a>
+            </span>
+            <span class="node-related">Related: Tools, Learning</span>
           </a>
+        </div>
+      </section>
+
+      <section class="section section--compact" id="tag-index">
+        <div class="container tag-index">
+          <div>
+            <p class="eyebrow">Tag system</p>
+            <h2>Browse the knowledge graph by tag. <a class="heading-anchor" href="#tag-index" aria-label="Link to tag index">#</a></h2>
+          </div>
+          <div class="tag-index__grid" aria-label="Writing tags">
+            <a id="tag-responsible-ai" href="/writing/#notes">Responsible AI <span>4</span></a>
+            <a id="tag-privacy" href="/writing/privacy-preserving-ai-by-default/">Privacy <span>1</span></a>
+            <a id="tag-product-design" href="/writing/#notes">Product Design <span>2</span></a>
+            <a id="tag-learning" href="/writing/tools-that-preserve-learning/">Learning <span>1</span></a>
+            <a id="tag-governance" href="/writing/#responsible-ai-without-enterprise-theater">Governance <span>1</span></a>
+            <a id="tag-ethical-ai" href="/writing/what-makes-ai-ethical/">Ethical AI <span>1</span></a>
+            <a id="tag-human-agency" href="/writing/tools-that-preserve-learning/">Human Agency <span>1</span></a>
+            <a id="tag-automation" href="/writing/#ai-tools-that-augment">Automation <span>1</span></a>
+            <a id="tag-judgment" href="/writing/what-makes-ai-ethical/">Judgment <span>1</span></a>
+            <a id="tag-implementation" href="/writing/#responsible-ai-without-enterprise-theater">Implementation <span>1</span></a>
+            <a id="tag-agency" href="/writing/#ai-tools-that-augment">Agency <span>1</span></a>
+            <a id="tag-human-centered-ai" href="/writing/#ai-tools-that-augment">Human-centered AI <span>1</span></a>
+          </div>
         </div>
       </section>
 
@@ -114,7 +175,7 @@
           </div>
           <div class="related-notes__links">
             <a href="/consulting/" data-preview-id="consulting">AI Consulting</a>
-            <a href="/products/" data-preview-id="products">Products and experiments</a>
+            <a href="/products/" data-preview-id="products">Tools and experiments</a>
             <a href="https://slangshot.app/" data-preview-id="slangshot">SlangShot</a>
           </div>
         </div>
@@ -145,13 +206,12 @@
         <div class="site-footer__brand">
           <a class="brand-link" href="/" aria-label="Chad Lagos home">
             <img class="logo-mark logo-mark--small" src="/brand/chad-lagos-logo.png" alt="Chad Lagos logo, a maroon and bronze monogram mark" width="40" height="40">
-            <span class="brand-wordmark">Chad Lagos</span>
-          </a>
+            </a>
           <p>Chad Lagos is the public consulting and product brand of Chad Lagomarsino.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <a href="/consulting/">Consulting</a>
-          <a href="/products/">Products</a>
+          <a href="/products/">Tools</a>
           <a href="/writing/">Writing</a>
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>

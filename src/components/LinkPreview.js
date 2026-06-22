@@ -2,6 +2,7 @@ import { siteGraph, getGraphEntry } from "../content/siteGraph.js";
 import { enhanceLinks } from "./EnhancedLink.js";
 import { renderPageWindow } from "./PageWindow.js";
 import { labelSidenotes } from "./Sidenote.js";
+import "./ThemeToolbar.js";
 
 const desktopQuery = window.matchMedia("(min-width: 820px) and (hover: hover)");
 let activeLink = null;

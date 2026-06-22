@@ -20,10 +20,10 @@ export const siteGraph = {
   products: {
     slug: "products",
     url: "/products/",
-    title: "Products and Experiments",
+    title: "Tools and Experiments",
     type: "Page",
     description: "Focused tools that use AI to support human learning, judgment, and agency.",
-    tags: ["products", "human-centered AI", "learning"],
+    tags: ["tools", "human-centered AI", "learning"],
     related: ["slangshot", "privacy-preserving-ai-by-default", "building-tools-that-preserve-learning"]
   },
   writing: {
@@ -57,9 +57,9 @@ export const siteGraph = {
     slug: "slangshot",
     url: "https://slangshot.app/",
     title: "SlangShot",
-    type: "Product",
+    type: "Tool",
     description: "A privacy-conscious language-learning assistant built around human-centered AI principles.",
-    tags: ["language learning", "privacy", "product"],
+    tags: ["language learning", "privacy", "tool"],
     related: ["products", "building-tools-that-preserve-learning", "privacy-preserving-ai-by-default"]
   },
   "what-makes-ai-ethical": {

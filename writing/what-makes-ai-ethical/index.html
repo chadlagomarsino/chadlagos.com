@@ -22,23 +22,41 @@
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="stylesheet" href="/styles/global.css">
   </head>
-  <body>
+  <body id="top">
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand-link" href="/" aria-label="Chad Lagos home">
           <img class="logo-mark" src="/brand/chad-lagos-logo.png" alt="Chad Lagos logo, a maroon and bronze monogram mark" width="56" height="56">
-          <span class="brand-wordmark">Chad Lagos</span>
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="/">Home</a>
           <a href="/consulting/">Consulting</a>
-          <a href="/products/">Products</a>
+          <a href="/products/">Tools</a>
           <a aria-current="page" href="/writing/">Writing</a>
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
         </nav>
       </div>
     </header>
+
+
+    <aside class="site-tools" aria-label="Display tools">
+      <button class="tool-button" type="button" data-theme-toggle aria-pressed="false">
+        <strong>◐</strong>
+        <span>Dark</span>
+      </button>
+      <button class="tool-button" type="button" data-font-toggle aria-label="Set font size. Current size: medium.">
+        <strong>Aa</strong>
+        <span>medium</span>
+      </button>
+      <a class="tool-button" href="/writing/#tag-index">
+        <strong>#</strong>
+        <span>Tags</span>
+      </a>
+      <a class="tool-button" href="#top">
+        <strong>↑</strong>
+        <span>Top</span>
+      </a>
+    </aside>
 
     <main class="page-shell">
       <article class="note-page section">
@@ -82,13 +100,12 @@
         <div class="site-footer__brand">
           <a class="brand-link" href="/" aria-label="Chad Lagos home">
             <img class="logo-mark logo-mark--small" src="/brand/chad-lagos-logo.png" alt="Chad Lagos logo, a maroon and bronze monogram mark" width="40" height="40">
-            <span class="brand-wordmark">Chad Lagos</span>
-          </a>
+            </a>
           <p>Chad Lagos is the public consulting and product brand of Chad Lagomarsino.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <a href="/consulting/">Consulting</a>
-          <a href="/products/">Products</a>
+          <a href="/products/">Tools</a>
           <a href="/writing/">Writing</a>
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
