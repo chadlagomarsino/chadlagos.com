@@ -1,0 +1,64 @@
+---
+const { article } = Astro.props;
+---
+
+<section class="featured-work section section--ruled" id="featured-work" aria-labelledby="featured-work-heading">
+  <div class="container">
+    <div class="featured-work__header">
+      <p class="eyebrow">Featured work</p>
+      <h2 id="featured-work-heading">Featured work.</h2>
+      <p>
+        Three entry points into the work: responsible AI consulting,
+        privacy-preserving tools, and writing on public-interest technology.
+      </p>
+    </div>
+
+    <div class="featured-work__grid">
+      <article class="featured-card featured-card--consulting">
+        <div>
+          <p class="featured-card__eyebrow">Consulting</p>
+          <p class="featured-card__status">Coming soon</p>
+          <h3 class="featured-card__title">Client case study</h3>
+          <p class="featured-card__body">
+            A forthcoming case study on responsible AI adoption, workflow
+            design, governance documentation, and rollout planning.
+          </p>
+        </div>
+        <a class="text-link" href="/consulting/" data-preview-id="consulting">View consulting &rarr;</a>
+      </article>
+
+      <article class="featured-card featured-card--tools">
+        <div>
+          <p class="featured-card__eyebrow">Tools</p>
+          <h3 class="featured-card__title">SlangShot</h3>
+          <p class="featured-card__body">
+            A privacy-conscious language-learning assistant for understanding
+            slang, tone, and real-world usage in context.
+          </p>
+        </div>
+        <div class="featured-card__actions">
+          <a class="text-link" href="https://slangshot.app/" data-preview-id="slangshot">Visit SlangShot &rarr;</a>
+          <a href="/products/" data-preview-id="products">View tools &rarr;</a>
+        </div>
+      </article>
+
+      <article class="featured-card featured-card--writing">
+        <div>
+          <p class="featured-card__eyebrow">Writing &amp; Policy</p>
+          <h3 class="featured-card__title">{article.data.title}</h3>
+          <p class="featured-card__body">
+            A working policy note on human judgment, privacy, accountability,
+            learning, and institutional trust.
+          </p>
+        </div>
+        <a
+          class="text-link"
+          href={`/writing/${article.id}/`}
+          data-preview-id={article.id}
+        >
+          Read article &rarr;
+        </a>
+      </article>
+    </div>
+  </div>
+</section>

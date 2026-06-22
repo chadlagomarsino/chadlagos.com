@@ -10,6 +10,8 @@ related:
   - "privacy-preserving-ai-by-default"
   - "building-tools-that-preserve-learning"
 featured: true
+featuredHome: true
+featuredHomeRank: 1
 ---
 
 This is a working note.

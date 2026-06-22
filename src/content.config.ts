@@ -12,7 +12,9 @@ const writing = defineCollection({
     noindex: z.boolean().optional(),
     published: z.date().optional(),
     updated: z.date().optional(),
-    featured: z.boolean().optional()
+    featured: z.boolean().optional(),
+    featuredHome: z.boolean().optional(),
+    featuredHomeRank: z.number().optional()
   })
 });
 

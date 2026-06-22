@@ -11,7 +11,7 @@ export const navItems = [
   { label: "Consulting", href: "/consulting/", id: "consulting" },
   { label: "Tools", href: "/products/", id: "products" },
   { label: "Writing & Policy", href: "/writing/", id: "writing" },
-  { label: "Contact Me", href: "/about/#contact", id: "about" }
+  { label: "Contact Me", href: "/contact/", id: "about" }
 ];
 
 export const statusLabels: Record<string, string> = {

@@ -1,7 +1,16 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PathGrid from "../components/PathGrid.astro";
-import { site } from "../lib/site";
+import FeaturedWork from "../components/FeaturedWork.astro";
+import { publicWriting, site } from "../lib/site";
+
+const notes = publicWriting(await getCollection("writing"));
+const homeArticle =
+  notes
+    .filter((note) => note.data.featuredHome)
+    .sort((a, b) => (a.data.featuredHomeRank ?? 999) - (b.data.featuredHomeRank ?? 999))[0] ||
+  notes.find((note) => note.id === "what-makes-ai-ethical") ||
+  notes[0];
 
 const description = "Chad Lagos is the consulting, product, and policy hub of Chad Lagomarsino, an independent AI solutions consultant building human-centered, privacy-preserving AI tools including SlangShot.";
 const jsonLd = {
@@ -35,21 +44,27 @@ const jsonLd = {
 
 <BaseLayout title="Chad Lagos | AI Solutions Consultant" description={description} path="/" jsonLd={jsonLd}>
   <main class="page-shell">
-    <section class="hero hero--compact section">
-      <div class="container hero__inner">
-        <h1>Chad Lagos</h1>
-        <p class="hero__lede">
+    <section class="home-hero section">
+      <div class="container home-hero__inner">
+        <p class="home-hero__eyebrow">Responsible AI consulting · Privacy-preserving tools · Public-interest technology</p>
+        <h1 class="home-hero__title">Chad Lagos</h1>
+        <p class="home-hero__lede">
           I help teams with responsible AI adoption and build privacy-preserving
           tools that protect human judgment and learning.
         </p>
+        <p class="home-hero__bridge">
+          Chad Lagos is the professional consulting and product umbrella of
+          Chad Lagomarsino. I work across AI workflow design, governance
+          documentation, product prototyping, and writing on ethical technology.
+        </p>
+        <div class="home-hero__actions" aria-label="Primary actions">
+          <a class="button button--primary" href="/consulting/" data-preview-id="consulting">Work with me &rarr;</a>
+          <a class="button button--secondary" href="#featured-work">Explore the work &rarr;</a>
+          <a class="text-link" href="/writing/" data-preview-id="writing">Read writing &amp; policy notes &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <section class="home-routing-intro" aria-label="Site areas">
-      <div class="container">
-        <p>Responsible AI consulting · Privacy-preserving tools · Public-interest technology</p>
-      </div>
-    </section>
-    <PathGrid />
+    <FeaturedWork article={homeArticle} />
   </main>
 </BaseLayout>
