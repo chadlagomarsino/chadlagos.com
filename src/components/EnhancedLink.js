@@ -2,7 +2,7 @@ export function enhanceLinks(root = document) {
   const links = root.querySelectorAll("a[href]");
 
   links.forEach((link) => {
-    if (link.closest(".site-nav") || link.classList.contains("brand-link")) {
+    if (link.closest(".site-nav") || link.closest(".site-footer") || link.classList.contains("brand-link")) {
       return;
     }
 

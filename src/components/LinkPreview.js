@@ -2,11 +2,59 @@ import { siteGraph, getGraphEntry } from "../content/siteGraph.js";
 import { enhanceLinks } from "./EnhancedLink.js";
 import { renderPageWindow } from "./PageWindow.js";
 import { labelSidenotes } from "./Sidenote.js";
+import "./TagBrowser.js";
 import "./ThemeToolbar.js";
 
 const desktopQuery = window.matchMedia("(min-width: 820px) and (hover: hover)");
 let activeLink = null;
+let openTimer = 0;
 let closeTimer = 0;
+let previewsEnabled = true;
+
+function storageGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function storageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Preference storage is optional.
+  }
+}
+
+function setPreviewState(enabled) {
+  previewsEnabled = enabled;
+  document.documentElement.classList.toggle("link-previews-enabled", enabled);
+  document.documentElement.classList.toggle("link-previews-disabled", !enabled);
+
+  const button = document.querySelector("[data-preview-toggle]");
+
+  if (button) {
+    button.setAttribute("aria-pressed", enabled ? "true" : "false");
+    button.setAttribute("aria-label", `Turn link previews ${enabled ? "off" : "on"}. Current state: ${enabled ? "on" : "off"}.`);
+    button.querySelector("span").textContent = enabled ? "Previews" : "No previews";
+  }
+}
+
+function initPreviewPreference() {
+  const stored = storageGet("chadlagos.linkPreviews");
+  const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const enabled = stored === "off" ? false : stored === "on" ? true : !isCoarsePointer;
+
+  setPreviewState(enabled);
+
+  document.querySelector("[data-preview-toggle]")?.addEventListener("click", () => {
+    const next = !previewsEnabled;
+    storageSet("chadlagos.linkPreviews", next ? "on" : "off");
+    setPreviewState(next);
+    closePreview();
+  });
+}
 
 function previewElement() {
   let preview = document.querySelector("[data-page-window]");
@@ -38,7 +86,7 @@ function positionPreview(preview, link) {
 }
 
 function openPreview(link) {
-  if (!desktopQuery.matches) {
+  if (!previewsEnabled || !desktopQuery.matches) {
     return;
   }
 
@@ -59,6 +107,7 @@ function openPreview(link) {
 }
 
 function closePreview() {
+  window.clearTimeout(openTimer);
   const preview = previewElement();
 
   preview.hidden = true;
@@ -75,12 +124,22 @@ function scheduleClose() {
   closeTimer = window.setTimeout(closePreview, 140);
 }
 
+function scheduleOpen(link) {
+  window.clearTimeout(openTimer);
+  window.clearTimeout(closeTimer);
+  openTimer = window.setTimeout(() => openPreview(link), 190);
+}
+
 function attachPreview(link) {
+  if (link.closest(".site-nav") || link.closest(".site-footer")) {
+    return;
+  }
+
   link.setAttribute("aria-haspopup", "dialog");
   link.setAttribute("aria-expanded", "false");
 
-  link.addEventListener("mouseenter", () => openPreview(link));
-  link.addEventListener("focus", () => openPreview(link));
+  link.addEventListener("mouseenter", () => scheduleOpen(link));
+  link.addEventListener("focus", () => scheduleOpen(link));
   link.addEventListener("mouseleave", scheduleClose);
   link.addEventListener("blur", scheduleClose);
 }
@@ -100,6 +159,7 @@ function initPageWindows() {
   window.addEventListener("resize", closePreview);
 }
 
+initPreviewPreference();
 enhanceLinks();
 labelSidenotes();
 initPageWindows();

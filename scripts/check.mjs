@@ -4,17 +4,18 @@ const requiredFiles = [
   "index.html",
   "consulting/index.html",
   "products/index.html",
-  "writing/index.html",
-  "writing/what-makes-ai-ethical/index.html",
-  "writing/privacy-preserving-ai-by-default/index.html",
-  "writing/tools-that-preserve-learning/index.html",
+  "policy/index.html",
+  "policy/what-makes-ai-ethical/index.html",
+  "policy/privacy-preserving-ai-by-default/index.html",
+  "policy/tools-that-preserve-learning/index.html",
   "about/index.html",
-  "contact/index.html",
+  "tags/index.html",
   "styles/global.css",
   "src/content/siteGraph.js",
   "src/components/EnhancedLink.js",
   "src/components/LinkPreview.js",
   "src/components/PageWindow.js",
+  "src/components/TagBrowser.js",
   "src/components/ThemeToolbar.js",
   "src/components/Sidenote.js",
   "src/components/RelatedLinks.js",
@@ -24,6 +25,7 @@ const requiredFiles = [
   "public/favicon.png",
   "public/favicon.ico",
   "public/robots.txt",
+  "public/_redirects",
   "public/sitemap.xml"
 ];
 
@@ -53,7 +55,7 @@ for (const token of requiredTokens) {
   }
 }
 
-const requiredLinks = ["/consulting/", "/products/", "/writing/", "/about/", "/contact/"];
+const requiredLinks = ["/products/", "/consulting/", "/policy/", "/about/"];
 const requiredMeta = [
   'rel="canonical"',
   'rel="apple-touch-icon"',
@@ -68,14 +70,14 @@ const requiredMeta = [
 ];
 const requiredHypertext = [
   'src="/src/components/LinkPreview.js"',
-  'data-preview-id=',
   'class="site-tools"',
+  'href="/tags/"',
   'data-font-toggle'
 ];
 const semanticZoomFiles = [
   "consulting/index.html",
   "products/index.html",
-  "writing/index.html"
+  "policy/index.html"
 ];
 
 for (const [index, html] of routeHtml.entries()) {
@@ -108,6 +110,10 @@ for (const [index, html] of routeHtml.entries()) {
       throw new Error(`Missing hypertext marker ${marker} in ${routeFiles[index]}.`);
     }
   }
+
+  if (routeFiles[index] !== "tags/index.html" && !html.includes("data-preview-id=")) {
+    throw new Error(`Missing preview metadata in ${routeFiles[index]}.`);
+  }
 }
 
 if (!routeHtml[0].includes('type="application/ld+json"')) {
@@ -130,10 +136,16 @@ for (const file of semanticZoomFiles) {
   }
 }
 
-const writing = await readFile("writing/index.html", "utf8");
+const policy = await readFile("policy/index.html", "utf8");
 
-if (!writing.includes('id="tag-index"') || !writing.includes('class="tag-chip"')) {
-  throw new Error("Writing tag system is missing.");
+if (!policy.includes("/tags/") || !policy.includes("Writing &amp; Policy")) {
+  throw new Error("Policy page tag navigation is missing.");
+}
+
+const tags = await readFile("tags/index.html", "utf8");
+
+if (!tags.includes("Tags | Chad Lagos") || !tags.includes("/tags/responsible-ai/")) {
+  throw new Error("Static tag index is missing.");
 }
 
 console.log("Static checks passed.");

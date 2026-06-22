@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Responsible AI consulting from Chad Lagos, the public consulting and product brand of Chad Lagomarsino. Practical support for AI workflow design, governance, documentation, and rollout planning.">
+    <meta name="description" content="Responsible AI consulting from Chad Lagos, the public consulting, product, and policy brand of Chad Lagomarsino. Practical support for AI workflow design, governance, documentation, and rollout planning.">
     <link rel="canonical" href="https://chadlagos.com/consulting/">
     <meta property="og:site_name" content="Chad Lagos">
     <meta property="og:type" content="website">
     <meta property="og:title" content="AI Consulting | Chad Lagos">
-    <meta property="og:description" content="Responsible AI consulting from Chad Lagos, the public consulting and product brand of Chad Lagomarsino. Practical support for AI workflow design, governance, documentation, and rollout planning.">
+    <meta property="og:description" content="Responsible AI consulting from Chad Lagos, the public consulting, product, and policy brand of Chad Lagomarsino. Practical support for AI workflow design, governance, documentation, and rollout planning.">
     <meta property="og:url" content="https://chadlagos.com/consulting/">
     <meta property="og:image" content="https://chadlagos.com/brand/chad-lagos-logo.png">
     <meta property="og:image:alt" content="Chad Lagos logo, a maroon and bronze monogram mark">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="AI Consulting | Chad Lagos">
-    <meta name="twitter:description" content="Responsible AI consulting from Chad Lagos, the public consulting and product brand of Chad Lagomarsino. Practical support for AI workflow design, governance, documentation, and rollout planning.">
+    <meta name="twitter:description" content="Responsible AI consulting from Chad Lagos, the public consulting, product, and policy brand of Chad Lagomarsino. Practical support for AI workflow design, governance, documentation, and rollout planning.">
     <meta name="twitter:image" content="https://chadlagos.com/brand/chad-lagos-logo.png">
     <meta name="twitter:image:alt" content="Chad Lagos logo, a maroon and bronze monogram mark">
     <title>AI Consulting | Chad Lagos</title>
@@ -29,11 +29,10 @@
           <img class="logo-mark" src="/brand/chad-lagos-logo.png" alt="Chad Lagos logo, a maroon and bronze monogram mark" width="56" height="56">
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a aria-current="page" href="/consulting/">Consulting</a>
           <a href="/products/">Tools</a>
-          <a href="/writing/">Writing</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
+          <a aria-current="page" href="/consulting/">Consulting</a>
+          <a href="/policy/">Writing &amp; Policy</a>
+          <a href="/about/">Contact Me</a>
         </nav>
       </div>
     </header>
@@ -48,15 +47,18 @@
         <strong>Aa</strong>
         <span>medium</span>
       </button>
-      <a class="tool-button" href="/writing/#tag-index">
+      <a class="tool-button tag-browser-trigger" href="/tags/">
         <strong>#</strong>
         <span>Tags</span>
       </a>
-      <a class="tool-button" href="#top">
-        <strong>↑</strong>
-        <span>Top</span>
-      </a>
+      <button class="tool-button" type="button" data-preview-toggle aria-pressed="true" aria-label="Turn link previews off. Current state: on.">
+        <strong>↗</strong>
+        <span>Previews</span>
+      </button>
     </aside>
+    <noscript>
+      <p class="container noscript-note">Link previews require JavaScript; all links remain available normally.</p>
+    </noscript>
 
     <main class="page-shell">
       <section class="page-hero section" id="overview">
@@ -65,9 +67,11 @@
           <h1>AI consulting for responsible adoption. <a class="heading-anchor" href="#overview" aria-label="Link to overview">#</a></h1>
           <p class="page-hero__lede">
             I help teams turn AI from vague possibility into usable, documented,
-            governed workflows. The focus is practical implementation: where AI
-            belongs, where it does not, what users can do, what data is allowed,
-            and how decisions are reviewed.
+            governed workflows. The focus is practical implementation:
+            <a href="/policy/#responsible-ai-without-enterprise-theater" data-preview-id="responsible-ai-without-enterprise-theater">governance documentation</a>,
+            evaluation, and rollout planning around where AI belongs, where it
+            does not, what users can do, what data is allowed, and how decisions
+            are reviewed.
           </p>
           <aside class="sidenote sidenote--margin" aria-label="Responsible AI definition">
             Responsible AI means visible constraints, documented decisions, and
@@ -100,8 +104,8 @@
               <li>Workflow and product design</li>
               <li>Governance configuration</li>
               <li>User profiles and permissions</li>
-              <li>Policy and documentation support</li>
-              <li>Evaluation and rollout planning</li>
+              <li><a href="/policy/" data-preview-id="policy">Policy notes</a> and documentation support</li>
+              <li><a href="/policy/privacy-preserving-ai-by-default/" data-preview-id="privacy-preserving-ai-by-default">Evaluation and rollout planning</a></li>
             </ol>
             <details class="disclosure">
               <summary>What responsible AI adoption includes</summary>
@@ -136,7 +140,7 @@
           <ul class="plain-list">
             <li>Small teams adopting AI</li>
             <li>Legal, healthcare, education, public-interest, or privacy-sensitive organizations</li>
-            <li>Startups building AI-enabled products</li>
+            <li>Startups building <a href="/products/" data-preview-id="products">AI-enabled tools</a></li>
             <li>Teams that need practical governance without enterprise bloat</li>
           </ul>
         </div>
@@ -155,7 +159,7 @@
           </p>
           <aside class="sidenote">
             For related framing, see
-            <a href="/writing/#responsible-ai-without-enterprise-theater" data-preview-id="responsible-ai-without-enterprise-theater">Responsible AI without enterprise theater</a>.
+            <a href="/policy/#responsible-ai-without-enterprise-theater" data-preview-id="responsible-ai-without-enterprise-theater">Responsible AI without enterprise theater</a>.
           </aside>
           <details class="disclosure">
             <summary>What I do not provide</summary>
@@ -176,38 +180,49 @@
             <p class="eyebrow">Related notes</p>
             <h2>A small graph around responsible adoption. <a class="heading-anchor" href="#related" aria-label="Link to related notes">#</a></h2>
           </div>
-          <div class="related-notes__links">
-            <a href="/writing/#responsible-ai-without-enterprise-theater" data-preview-id="responsible-ai-without-enterprise-theater">Responsible AI without enterprise theater</a>
-            <a href="/writing/privacy-preserving-ai-by-default/" data-preview-id="privacy-preserving-ai-by-default">Privacy-preserving AI by default</a>
-            <a href="/writing/#ai-tools-that-augment" data-preview-id="ai-tools-that-augment">AI tools that augment instead of replace</a>
-          </div>
+          <ol class="backlink-list">
+            <li class="backlink-card">
+              <p class="backlink-meta">Policy Note · Governance</p>
+              <a href="/policy/#responsible-ai-without-enterprise-theater" data-preview-id="responsible-ai-without-enterprise-theater">Responsible AI without enterprise theater</a>
+              <p class="backlink-context">Practical governance should create usable decisions, not just documents.</p>
+              <div class="backlink-tags"><span>Responsible AI</span><span>Implementation</span></div>
+            </li>
+            <li class="backlink-card">
+              <p class="backlink-meta">Policy Note · Privacy</p>
+              <a href="/policy/privacy-preserving-ai-by-default/" data-preview-id="privacy-preserving-ai-by-default">Privacy-preserving AI by default</a>
+              <p class="backlink-context">Responsible adoption starts with minimizing unnecessary data exposure.</p>
+              <div class="backlink-tags"><span>Privacy</span><span>Product Design</span></div>
+            </li>
+            <li class="backlink-card">
+              <p class="backlink-meta">Policy Note · Human Judgment</p>
+              <a href="/policy/#ai-tools-that-augment" data-preview-id="ai-tools-that-augment">AI tools that augment instead of replace</a>
+              <p class="backlink-context">Workflow design should make judgment and review more visible, not less.</p>
+              <div class="backlink-tags"><span>Automation</span><span>Agency</span></div>
+            </li>
+          </ol>
         </div>
       </section>
 
       <section class="section section--compact">
         <div class="container cta-section">
           <h2>Ready to make AI adoption concrete?</h2>
-          <a class="button button--primary" href="/contact/" data-preview-id="contact">Start a conversation &rarr;</a>
+          <a class="button button--primary" href="/about/#contact" data-preview-id="contact">Start a conversation &rarr;</a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <div class="site-footer__brand">
-          <a class="brand-link" href="/" aria-label="Chad Lagos home">
-            <img class="logo-mark logo-mark--small" src="/brand/chad-lagos-logo.png" alt="Chad Lagos logo, a maroon and bronze monogram mark" width="40" height="40">
-            </a>
-          <p>Chad Lagos is the public consulting and product brand of Chad Lagomarsino.</p>
-        </div>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="/consulting/">Consulting</a>
-          <a href="/products/">Tools</a>
-          <a href="/writing/">Writing</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="https://slangshot.app/" data-preview-id="slangshot">SlangShot</a>
-        </nav>
+        <a class="brand-link" href="/" aria-label="Chad Lagos home">
+          <img
+            class="logo-mark logo-mark--small"
+            src="/brand/chad-lagos-logo.png"
+            alt="Chad Lagos logo, a maroon and bronze monogram mark"
+            width="40"
+            height="40"
+          >
+        </a>
+        <p><strong>Chad Lagos LLC</strong> is the official consulting, product, and policy company of Chad Lagomarsino.</p>
       </div>
     </footer>
     <script type="module" src="/src/components/LinkPreview.js"></script>

@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A working note from Chad Lagos on ethical AI, responsible AI constraints, and practical judgment.">
-    <link rel="canonical" href="https://chadlagos.com/writing/what-makes-ai-ethical/">
+    <link rel="canonical" href="https://chadlagos.com/policy/what-makes-ai-ethical/">
     <meta property="og:site_name" content="Chad Lagos">
     <meta property="og:type" content="article">
     <meta property="og:title" content="What makes AI ethical? | Chad Lagos">
     <meta property="og:description" content="A working note from Chad Lagos on ethical AI, responsible AI constraints, and practical judgment.">
-    <meta property="og:url" content="https://chadlagos.com/writing/what-makes-ai-ethical/">
+    <meta property="og:url" content="https://chadlagos.com/policy/what-makes-ai-ethical/">
     <meta property="og:image" content="https://chadlagos.com/brand/chad-lagos-logo.png">
     <meta property="og:image:alt" content="Chad Lagos logo, a maroon and bronze monogram mark">
     <meta name="twitter:card" content="summary">
@@ -29,11 +29,10 @@
           <img class="logo-mark" src="/brand/chad-lagos-logo.png" alt="Chad Lagos logo, a maroon and bronze monogram mark" width="56" height="56">
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="/consulting/">Consulting</a>
           <a href="/products/">Tools</a>
-          <a aria-current="page" href="/writing/">Writing</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
+          <a href="/consulting/">Consulting</a>
+          <a aria-current="page" href="/policy/">Writing &amp; Policy</a>
+          <a href="/about/">Contact Me</a>
         </nav>
       </div>
     </header>
@@ -48,15 +47,18 @@
         <strong>Aa</strong>
         <span>medium</span>
       </button>
-      <a class="tool-button" href="/writing/#tag-index">
+      <a class="tool-button tag-browser-trigger" href="/tags/">
         <strong>#</strong>
         <span>Tags</span>
       </a>
-      <a class="tool-button" href="#top">
-        <strong>↑</strong>
-        <span>Top</span>
-      </a>
+      <button class="tool-button" type="button" data-preview-toggle aria-pressed="true" aria-label="Turn link previews off. Current state: on.">
+        <strong>↗</strong>
+        <span>Previews</span>
+      </button>
     </aside>
+    <noscript>
+      <p class="container noscript-note">Link previews require JavaScript; all links remain available normally.</p>
+    </noscript>
 
     <main class="page-shell">
       <article class="note-page section">
@@ -64,12 +66,17 @@
           <p class="eyebrow">Working note</p>
           <h1>What makes AI ethical?</h1>
           <p class="page-hero__lede">
-            Ethical AI is less a label than a set of visible constraints,
-            accountable choices, and reviewable tradeoffs.
+            Ethical AI should be evaluated by how it affects human judgment,
+            privacy, accountability, learning, and institutional trust.
           </p>
+          <div class="article-tags" aria-label="Tags">
+            <span>Responsible AI</span>
+            <span>Governance</span>
+            <span>Human Judgment</span>
+          </div>
           <aside class="sidenote sidenote--margin" aria-label="Working note status">
-            This is a placeholder node for future writing, not a finished essay
-            or dated publication.
+            This is a placeholder policy note, not legal advice, formal
+            regulatory guidance, or a dated publication.
           </aside>
           <div class="note-stub">
             <p>
@@ -86,31 +93,42 @@
             <p class="eyebrow">Related notes</p>
             <h2>Nearby nodes.</h2>
           </div>
-          <div class="related-notes__links">
-            <a href="/writing/privacy-preserving-ai-by-default/" data-preview-id="privacy-preserving-ai-by-default">Privacy-preserving AI by default</a>
-            <a href="/writing/#responsible-ai-without-enterprise-theater" data-preview-id="responsible-ai-without-enterprise-theater">Responsible AI without enterprise theater</a>
-            <a href="/consulting/" data-preview-id="consulting">AI Consulting</a>
-          </div>
+          <ol class="backlink-list">
+            <li class="backlink-card">
+              <p class="backlink-meta">Policy Note · Privacy</p>
+              <a href="/policy/privacy-preserving-ai-by-default/" data-preview-id="privacy-preserving-ai-by-default">Privacy-preserving AI by default</a>
+              <p class="backlink-context">Ethical claims become concrete when data exposure is minimized by design.</p>
+              <div class="backlink-tags"><span>Privacy</span><span>Responsible AI</span></div>
+            </li>
+            <li class="backlink-card">
+              <p class="backlink-meta">Policy Note · Governance</p>
+              <a href="/policy/#responsible-ai-without-enterprise-theater" data-preview-id="responsible-ai-without-enterprise-theater">Responsible AI without enterprise theater</a>
+              <p class="backlink-context">Responsible AI should make tradeoffs reviewable without pretending process alone creates ethics.</p>
+              <div class="backlink-tags"><span>Governance</span><span>Implementation</span></div>
+            </li>
+            <li class="backlink-card">
+              <p class="backlink-meta">Service · Consulting</p>
+              <a href="/consulting/" data-preview-id="consulting">AI Consulting</a>
+              <p class="backlink-context">Consulting turns ethical constraints into workflow design, permissions, and rollout choices.</p>
+              <div class="backlink-tags"><span>Consulting</span><span>Rollout</span></div>
+            </li>
+          </ol>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <div class="site-footer__brand">
-          <a class="brand-link" href="/" aria-label="Chad Lagos home">
-            <img class="logo-mark logo-mark--small" src="/brand/chad-lagos-logo.png" alt="Chad Lagos logo, a maroon and bronze monogram mark" width="40" height="40">
-            </a>
-          <p>Chad Lagos is the public consulting and product brand of Chad Lagomarsino.</p>
-        </div>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="/consulting/">Consulting</a>
-          <a href="/products/">Tools</a>
-          <a href="/writing/">Writing</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="https://slangshot.app/" data-preview-id="slangshot">SlangShot</a>
-        </nav>
+        <a class="brand-link" href="/" aria-label="Chad Lagos home">
+          <img
+            class="logo-mark logo-mark--small"
+            src="/brand/chad-lagos-logo.png"
+            alt="Chad Lagos logo, a maroon and bronze monogram mark"
+            width="40"
+            height="40"
+          >
+        </a>
+        <p><strong>Chad Lagos LLC</strong> is the official consulting, product, and policy company of Chad Lagomarsino.</p>
       </div>
     </footer>
     <script type="module" src="/src/components/LinkPreview.js"></script>

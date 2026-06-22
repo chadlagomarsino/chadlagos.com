@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A planned note from Chad Lagos on privacy-preserving AI, data minimization, and responsible product design.">
-    <link rel="canonical" href="https://chadlagos.com/writing/privacy-preserving-ai-by-default/">
+    <link rel="canonical" href="https://chadlagos.com/policy/privacy-preserving-ai-by-default/">
     <meta property="og:site_name" content="Chad Lagos">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Privacy-preserving AI by default | Chad Lagos">
     <meta property="og:description" content="A planned note from Chad Lagos on privacy-preserving AI, data minimization, and responsible product design.">
-    <meta property="og:url" content="https://chadlagos.com/writing/privacy-preserving-ai-by-default/">
+    <meta property="og:url" content="https://chadlagos.com/policy/privacy-preserving-ai-by-default/">
     <meta property="og:image" content="https://chadlagos.com/brand/chad-lagos-logo.png">
     <meta property="og:image:alt" content="Chad Lagos logo, a maroon and bronze monogram mark">
     <meta name="twitter:card" content="summary">
@@ -29,11 +29,10 @@
           <img class="logo-mark" src="/brand/chad-lagos-logo.png" alt="Chad Lagos logo, a maroon and bronze monogram mark" width="56" height="56">
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="/consulting/">Consulting</a>
           <a href="/products/">Tools</a>
-          <a aria-current="page" href="/writing/">Writing</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
+          <a href="/consulting/">Consulting</a>
+          <a aria-current="page" href="/policy/">Writing &amp; Policy</a>
+          <a href="/about/">Contact Me</a>
         </nav>
       </div>
     </header>
@@ -48,15 +47,18 @@
         <strong>Aa</strong>
         <span>medium</span>
       </button>
-      <a class="tool-button" href="/writing/#tag-index">
+      <a class="tool-button tag-browser-trigger" href="/tags/">
         <strong>#</strong>
         <span>Tags</span>
       </a>
-      <a class="tool-button" href="#top">
-        <strong>↑</strong>
-        <span>Top</span>
-      </a>
+      <button class="tool-button" type="button" data-preview-toggle aria-pressed="true" aria-label="Turn link previews off. Current state: on.">
+        <strong>↗</strong>
+        <span>Previews</span>
+      </button>
     </aside>
+    <noscript>
+      <p class="container noscript-note">Link previews require JavaScript; all links remain available normally.</p>
+    </noscript>
 
     <main class="page-shell">
       <article class="note-page section">
@@ -67,6 +69,11 @@
             AI systems should minimize data exposure before relying on policy
             promises.
           </p>
+          <div class="article-tags" aria-label="Tags">
+            <span>Privacy</span>
+            <span>Product Design</span>
+            <span>Responsible AI</span>
+          </div>
           <aside class="sidenote sidenote--margin" aria-label="Privacy-preserving caveat">
             Privacy-preserving is a practical design constraint, not a claim
             that every risk has been eliminated.
@@ -86,31 +93,42 @@
             <p class="eyebrow">Related notes</p>
             <h2>Nearby nodes.</h2>
           </div>
-          <div class="related-notes__links">
-            <a href="/consulting/" data-preview-id="consulting">AI Consulting</a>
-            <a href="https://slangshot.app/" data-preview-id="slangshot">SlangShot</a>
-            <a href="/writing/what-makes-ai-ethical/" data-preview-id="what-makes-ai-ethical">What makes AI ethical?</a>
-          </div>
+          <ol class="backlink-list">
+            <li class="backlink-card">
+              <p class="backlink-meta">Service · Consulting</p>
+              <a href="/consulting/" data-preview-id="consulting">AI Consulting</a>
+              <p class="backlink-context">Responsible workflow design starts with clear data boundaries and review paths.</p>
+              <div class="backlink-tags"><span>Governance</span><span>Rollout</span></div>
+            </li>
+            <li class="backlink-card">
+              <p class="backlink-meta">Tool · SlangShot</p>
+              <a href="https://slangshot.app/" data-preview-id="slangshot">SlangShot</a>
+              <p class="backlink-context">A product test case for reducing exposure while preserving useful context.</p>
+              <div class="backlink-tags"><span>Privacy</span><span>Learning</span></div>
+            </li>
+            <li class="backlink-card">
+              <p class="backlink-meta">Policy Note · Responsible AI</p>
+              <a href="/policy/what-makes-ai-ethical/" data-preview-id="what-makes-ai-ethical">What makes AI ethical?</a>
+              <p class="backlink-context">Privacy is one of the places where ethical AI becomes measurable.</p>
+              <div class="backlink-tags"><span>Human Judgment</span><span>Accountability</span></div>
+            </li>
+          </ol>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <div class="site-footer__brand">
-          <a class="brand-link" href="/" aria-label="Chad Lagos home">
-            <img class="logo-mark logo-mark--small" src="/brand/chad-lagos-logo.png" alt="Chad Lagos logo, a maroon and bronze monogram mark" width="40" height="40">
-            </a>
-          <p>Chad Lagos is the public consulting and product brand of Chad Lagomarsino.</p>
-        </div>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="/consulting/">Consulting</a>
-          <a href="/products/">Tools</a>
-          <a href="/writing/">Writing</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="https://slangshot.app/" data-preview-id="slangshot">SlangShot</a>
-        </nav>
+        <a class="brand-link" href="/" aria-label="Chad Lagos home">
+          <img
+            class="logo-mark logo-mark--small"
+            src="/brand/chad-lagos-logo.png"
+            alt="Chad Lagos logo, a maroon and bronze monogram mark"
+            width="40"
+            height="40"
+          >
+        </a>
+        <p><strong>Chad Lagos LLC</strong> is the official consulting, product, and policy company of Chad Lagomarsino.</p>
       </div>
     </footer>
     <script type="module" src="/src/components/LinkPreview.js"></script>

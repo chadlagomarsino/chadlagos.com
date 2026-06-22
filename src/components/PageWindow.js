@@ -1,10 +1,10 @@
 export function renderPageWindow(entry, siteGraph) {
-  const tags = entry.tags
+  const tags = (entry.tags || [])
     .slice(0, 4)
     .map((tag) => `<span>${tag}</span>`)
     .join("");
 
-  const related = entry.related
+  const related = (entry.related || [])
     .map((slug) => siteGraph[slug])
     .filter(Boolean)
     .slice(0, 3)
@@ -17,6 +17,7 @@ export function renderPageWindow(entry, siteGraph) {
     <p>${entry.description}</p>
     ${entry.status ? `<div class="page-window__status">${entry.status}</div>` : ""}
     <div class="page-window__tags">${tags}</div>
+    <div class="page-window__url">${entry.url}</div>
     ${related ? `<div class="page-window__related" aria-label="Related links">${related}</div>` : ""}
   `;
 }

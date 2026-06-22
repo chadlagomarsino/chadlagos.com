@@ -1,7 +1,11 @@
 import { cp, mkdir, rm } from "node:fs/promises";
+import { generateTags } from "./generate-tags.mjs";
+import { generateSitemap } from "./generate-sitemap.mjs";
 
-const routes = ["consulting", "products", "writing", "about", "contact"];
+const routes = ["products", "consulting", "policy", "about", "tags"];
 
+await generateTags();
+await generateSitemap();
 await rm("dist", { force: true, recursive: true });
 await mkdir("dist", { recursive: true });
 await cp("index.html", "dist/index.html");

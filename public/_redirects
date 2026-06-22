@@ -1,0 +1,4 @@
+/writing/ /policy/ 301
+/writing/* /policy/:splat 301
+/contact/ /about/#contact 301
+/contact/* /about/#contact 301
