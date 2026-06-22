@@ -1,0 +1,95 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const description = "Tools from Chad Lagos, including SlangShot, a privacy-conscious language-learning assistant built around human-centered AI principles.";
+---
+
+<BaseLayout title="Tools | Chad Lagos" description={description} path="/products/" current="products">
+  <main class="page-shell">
+    <section class="page-hero section" id="overview">
+      <div class="container page-hero__inner">
+        <p class="eyebrow">Tools</p>
+        <h1>Tools. <a class="heading-anchor" href="#overview" aria-label="Link to overview">#</a></h1>
+        <p class="page-hero__lede">
+          I build focused <a href="/products/" data-preview-id="products">tools</a>{" "}
+          that use AI to support human{" "}
+          <a href="/writing/building-tools-that-preserve-learning/" data-preview-id="building-tools-that-preserve-learning">learning</a>,
+          judgment, and agency.
+        </p>
+        <aside class="sidenote sidenote--margin" aria-label="Privacy-preserving caveat">
+          Privacy-preserving is a design direction and operating constraint:
+          collect less, expose less, document assumptions, and keep improving
+          the system as risks become clearer.
+        </aside>
+      </div>
+    </section>
+
+    <nav class="on-this-page" aria-label="On this page">
+      <div class="container on-this-page__inner">
+        <span>On this page</span>
+        <a href="#overview">Overview</a>
+        <a href="#slangshot">SlangShot</a>
+        <a href="#future-tools">Future tools</a>
+        <a href="#related">Related</a>
+      </div>
+    </nav>
+
+    <section class="section section--ruled" id="products">
+      <div class="container feature-grid feature-grid--wide">
+        <article class="feature-card feature-card--primary" id="slangshot">
+          <div>
+            <p class="eyebrow">Primary tool</p>
+            <h2>SlangShot <a class="heading-anchor" href="#slangshot" aria-label="Link to SlangShot">#</a></h2>
+            <p>
+              <a href="https://slangshot.app/" data-preview-id="slangshot">SlangShot</a>{" "}
+              helps language learners understand slang, tone, and real-world
+              usage in context without replacing the learning process.
+            </p>
+          </div>
+          <ol class="number-list number-list--compact">
+            <li>Uses the smallest sufficient model where practical</li>
+            <li>Augments rather than replaces human teachers and tutors</li>
+            <li>Respects privacy-preserving design</li>
+            <li>Preserves learning rather than short-circuiting it</li>
+          </ol>
+          <details class="disclosure">
+            <summary>How SlangShot preserves learning</summary>
+            <div>
+              <p>SlangShot is framed as support for context, tone, and usage, not a replacement for practice, recall, or human feedback.</p>
+            </div>
+          </details>
+          <a class="button button--primary" href="https://slangshot.app/" data-preview-id="slangshot">Visit SlangShot &rarr;</a>
+        </article>
+        <article class="feature-card" id="future-tools">
+          <div>
+            <p class="eyebrow">Future tools</p>
+            <h2>Responsible AI Tools <a class="heading-anchor" href="#future-tools" aria-label="Link to future tools">#</a></h2>
+            <p>Lightweight tools for AI adoption planning, governance documentation, user profiles, evaluation checklists, and responsible rollout.</p>
+          </div>
+          <span class="status-pill">In development</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--compact" id="related">
+      <div class="container related-notes">
+        <div>
+          <p class="eyebrow">Related notes</p>
+          <h2>Tool work in context. <a class="heading-anchor" href="#related" aria-label="Link to related notes">#</a></h2>
+        </div>
+        <ol class="backlink-list">
+          <li class="backlink-card">
+            <p class="backlink-meta">Tool · Language Learning</p>
+            <a href="https://slangshot.app/" data-preview-id="slangshot">SlangShot</a>
+            <p class="backlink-context">A product test case for learning-preserving, privacy-conscious AI.</p>
+          </li>
+          <li class="backlink-card">
+            <p class="backlink-meta">Planned note</p>
+            <a href="/writing/building-tools-that-preserve-learning/" data-preview-id="building-tools-that-preserve-learning">Building tools that preserve learning</a>
+            <p class="backlink-context">SlangShot is designed to support understanding rather than replace effort.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

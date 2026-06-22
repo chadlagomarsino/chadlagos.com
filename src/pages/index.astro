@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PathGrid from "../components/PathGrid.astro";
+import { site } from "../lib/site";
+
+const description = "Chad Lagos is the consulting, product, and policy hub of Chad Lagomarsino, an independent AI solutions consultant building human-centered, privacy-preserving AI tools including SlangShot.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      "name": "Chad Lagomarsino",
+      "alternateName": "Chad Lagos",
+      "jobTitle": "Independent AI Solutions Consultant",
+      "url": `${site.url}/`
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#service`,
+      "name": "Chad Lagos",
+      "founder": { "@id": `${site.url}/#person` },
+      "url": `${site.url}/`,
+      "description": "Responsible AI consulting, privacy-preserving product development, and policy-oriented public-interest technology analysis"
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      "name": "Chad Lagos",
+      "url": `${site.url}/`
+    }
+  ]
+};
+---
+
+<BaseLayout title="Chad Lagos | AI Solutions Consultant" description={description} path="/" jsonLd={jsonLd}>
+  <main class="page-shell">
+    <section class="hero hero--compact section">
+      <div class="container hero__inner">
+        <h1>Chad Lagos</h1>
+        <p class="hero__lede">
+          I help teams with responsible AI adoption and build privacy-preserving
+          tools that protect human judgment and learning.
+        </p>
+      </div>
+    </section>
+
+    <section class="home-routing-intro" aria-label="Site areas">
+      <div class="container">
+        <p>Responsible AI consulting · Privacy-preserving tools · Public-interest technology</p>
+      </div>
+    </section>
+    <PathGrid />
+  </main>
+</BaseLayout>

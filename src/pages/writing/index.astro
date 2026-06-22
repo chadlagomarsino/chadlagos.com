@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { publicWriting } from "../../lib/site";
+
+const notes = publicWriting(await getCollection("writing"));
+const description = "Writing and policy notes from Chad Lagos on responsible AI, privacy-preserving tools, human-centered automation, learning, governance, and public-interest technology.";
+---
+
+<BaseLayout title="Writing & Policy | Chad Lagos" description={description} path="/writing/" current="writing">
+  <main class="page-shell">
+    <section class="page-hero section" id="overview">
+      <div class="container page-hero__inner">
+        <p class="eyebrow">Writing &amp; Policy</p>
+        <h1>Writing &amp; Policy. <a class="heading-anchor" href="#overview" aria-label="Link to overview">#</a></h1>
+        <p class="page-hero__lede">
+          Notes on responsible AI, privacy, governance, learning, product design,
+          and public-interest technology.
+        </p>
+        <aside class="sidenote sidenote--margin" aria-label="Policy note clarification">
+          These are working notes and public-interest technology analysis, not
+          legal advice, formal regulatory guidance, or official policy authority.
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--ruled">
+      <div class="container">
+        <div class="writing-grid writing-grid--large">
+          {notes.map((note) => <ArticleCard note={note} showTags />)}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

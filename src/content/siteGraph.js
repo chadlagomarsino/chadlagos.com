@@ -7,7 +7,7 @@ export const siteGraph = {
     type: "Page",
     description: "Consulting, product, and policy hub for responsible AI and privacy-preserving tools.",
     tags: ["AI consulting", "responsible AI", "privacy"],
-    related: ["products", "consulting", "policy"],
+    related: ["products", "consulting", "writing"],
     backlinks: []
   },
   consulting: {
@@ -19,23 +19,23 @@ export const siteGraph = {
     description: "Practical support for AI workflow design, governance, documentation, and rollout planning.",
     tags: ["workflow design", "governance", "rollout"],
     related: ["responsible-ai-without-enterprise-theater", "privacy-preserving-ai-by-default", "ai-tools-that-augment"],
-    backlinks: ["home", "policy", "about"]
+    backlinks: ["home", "writing", "about"]
   },
   products: {
     id: "products",
     slug: "products",
     url: "/products/",
-    title: "Tools and Experiments",
+    title: "Tools",
     type: "Page",
     description: "Focused tools that use AI to support human learning, judgment, and agency.",
-    tags: ["tools", "human-centered AI", "learning"],
+    tags: ["products", "tools", "human-centered AI", "learning"],
     related: ["slangshot", "privacy-preserving-ai-by-default", "building-tools-that-preserve-learning"],
-    backlinks: ["home", "policy", "about"]
+    backlinks: ["home", "writing", "about"]
   },
-  policy: {
-    id: "policy",
-    slug: "policy",
-    url: "/policy/",
+  writing: {
+    id: "writing",
+    slug: "writing",
+    url: "/writing/",
     title: "Writing & Policy",
     type: "Page",
     description: "Writing and policy notes on responsible AI, privacy-preserving tools, human-centered automation, learning, governance, and public-interest technology.",
@@ -51,7 +51,7 @@ export const siteGraph = {
     type: "Page",
     description: "The public consulting, product, and policy brand of Chad Lagomarsino.",
     tags: ["Chad Lagomarsino", "Chad Lagos", "AI solutions"],
-    related: ["products", "consulting", "policy"],
+    related: ["products", "consulting", "writing"],
     backlinks: ["home"]
   },
   contact: {
@@ -74,13 +74,13 @@ export const siteGraph = {
     description: "A privacy-conscious language-learning assistant built around human-centered AI principles.",
     tags: ["language learning", "privacy", "tool"],
     related: ["products", "building-tools-that-preserve-learning", "privacy-preserving-ai-by-default"],
-    backlinks: ["products", "policy", "building-tools-that-preserve-learning"],
+    backlinks: ["products", "writing", "building-tools-that-preserve-learning"],
     external: true
   },
   "what-makes-ai-ethical": {
     id: "what-makes-ai-ethical",
     slug: "what-makes-ai-ethical",
-    url: "/policy/what-makes-ai-ethical/",
+    url: "/writing/what-makes-ai-ethical/",
     title: "What makes AI ethical?",
     type: "Policy Note",
     description: "A working policy note on ethics, human judgment, privacy, accountability, learning, and institutional trust.",
@@ -88,12 +88,12 @@ export const siteGraph = {
     status: "Working note",
     tags: ["Responsible AI", "Governance", "Human Judgment"],
     related: ["privacy-preserving-ai-by-default", "responsible-ai-without-enterprise-theater", "consulting"],
-    backlinks: ["policy", "consulting"]
+    backlinks: ["writing", "consulting"]
   },
   "privacy-preserving-ai-by-default": {
     id: "privacy-preserving-ai-by-default",
     slug: "privacy-preserving-ai-by-default",
-    url: "/policy/privacy-preserving-ai-by-default/",
+    url: "/writing/privacy-preserving-ai-by-default/",
     title: "Privacy-preserving AI by default",
     type: "Policy Note",
     description: "A placeholder note on designing AI tools with privacy as a starting condition.",
@@ -101,12 +101,12 @@ export const siteGraph = {
     status: "Planned note",
     tags: ["Privacy", "Product Design", "Responsible AI"],
     related: ["consulting", "slangshot", "what-makes-ai-ethical"],
-    backlinks: ["consulting", "products", "policy"]
+    backlinks: ["consulting", "products", "writing"]
   },
   "building-tools-that-preserve-learning": {
     id: "building-tools-that-preserve-learning",
     slug: "building-tools-that-preserve-learning",
-    url: "/policy/tools-that-preserve-learning/",
+    url: "/writing/building-tools-that-preserve-learning/",
     title: "Building tools that preserve learning",
     type: "Policy Note",
     description: "A planned policy note on tools that support understanding without replacing the learning process.",
@@ -114,33 +114,33 @@ export const siteGraph = {
     status: "Planned note",
     tags: ["Learning", "Education", "Human-Centered AI"],
     related: ["slangshot", "products", "ai-tools-that-augment"],
-    backlinks: ["products", "policy", "slangshot"]
+    backlinks: ["products", "writing", "slangshot"]
   },
   "responsible-ai-without-enterprise-theater": {
     id: "responsible-ai-without-enterprise-theater",
     slug: "responsible-ai-without-enterprise-theater",
-    url: "/policy/#responsible-ai-without-enterprise-theater",
+    url: "/writing/#responsible-ai-without-enterprise-theater",
     title: "Responsible AI without enterprise theater",
-    type: "Policy Note",
+    type: "Concept",
     description: "A placeholder note on practical governance that helps teams move responsibly.",
     thesis: "Responsible AI should make decisions easier to inspect, not bury teams in process for its own sake.",
     status: "Draft",
     tags: ["Governance", "Responsible AI", "Implementation"],
     related: ["consulting", "what-makes-ai-ethical", "privacy-preserving-ai-by-default"],
-    backlinks: ["consulting", "policy"]
+    backlinks: ["consulting", "writing"]
   },
   "ai-tools-that-augment": {
     id: "ai-tools-that-augment",
     slug: "ai-tools-that-augment",
-    url: "/policy/#ai-tools-that-augment",
+    url: "/writing/#ai-tools-that-augment",
     title: "AI tools that augment instead of replace",
-    type: "Policy Note",
+    type: "Concept",
     description: "A placeholder note on automation that protects human judgment and agency.",
     thesis: "The best AI tools increase human range while keeping judgment, review, and responsibility in view.",
     status: "Planned",
     tags: ["Automation", "Agency", "Human-Centered AI"],
     related: ["building-tools-that-preserve-learning", "products", "consulting"],
-    backlinks: ["consulting", "products", "policy"]
+    backlinks: ["consulting", "products", "writing"]
   }
 };
 

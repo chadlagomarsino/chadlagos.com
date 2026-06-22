@@ -1,0 +1,13 @@
+---
+import { articlePath, statusLabels } from "../lib/site";
+import TagList from "./TagList.astro";
+
+const { note, showTags = false } = Astro.props;
+---
+
+<a class="writing-card writing-node" href={articlePath(note.id)} data-preview-id={note.id}>
+  <span class="status-pill">{statusLabels[note.data.status]}</span>
+  <h3>{note.data.title}</h3>
+  <p>{note.data.description}</p>
+  {showTags && <TagList tags={note.data.tags} linked={false} />}
+</a>

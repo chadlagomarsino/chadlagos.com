@@ -1,0 +1,13 @@
+---
+import { tagSlug } from "../lib/site";
+
+const { tags = [], linked = true } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <div class="article-tags" aria-label="Tags">
+    {tags.map((tag: string) => (
+      linked ? <a class="tag-chip" href={`/tags/${tagSlug(tag)}/`}>{tag}</a> : <span>{tag}</span>
+    ))}
+  </div>
+)}

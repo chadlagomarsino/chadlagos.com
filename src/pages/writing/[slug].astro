@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from "astro:content";
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { publicWriting } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const notes = publicWriting(await getCollection("writing"));
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note, notes } }));
+}
+
+const { note, notes } = Astro.props;
+const { Content, headings } = await render(note);
+---
+
+<ArticleLayout note={note} notes={notes} headings={headings}>
+  <Content />
+</ArticleLayout>

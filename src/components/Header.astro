@@ -1,0 +1,26 @@
+---
+import { navItems, site } from "../lib/site";
+
+const { current = "" } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand-link" href="/" aria-label="Chad Lagos home">
+      <img
+        class="logo-mark"
+        src={site.logo}
+        alt={site.logoAlt}
+        width="156"
+        height="156"
+      />
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      {navItems.map((item) => (
+        <a href={item.href} aria-current={item.id === current ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

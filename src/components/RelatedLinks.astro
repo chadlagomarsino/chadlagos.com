@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { articlePath, statusLabels } from "../lib/site";
+
+const { title = "Related notes", notes = [] } = Astro.props as {
+  title?: string;
+  notes: CollectionEntry<"writing">[];
+};
+---
+
+{notes.length > 0 && (
+  <section class="section section--compact" id="related">
+    <div class="container related-notes">
+      <div>
+        <p class="eyebrow">{title}</p>
+        <h2>{title}.</h2>
+      </div>
+      <ol class="backlink-list">
+        {notes.map((note) => (
+          <li class="backlink-card">
+            <p class="backlink-meta">{statusLabels[note.data.status]}</p>
+            <a href={articlePath(note.id)} data-preview-id={note.id}>{note.data.title}</a>
+            <p class="backlink-context">{note.data.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

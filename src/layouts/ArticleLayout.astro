@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import ArticleHeader from "../components/ArticleHeader.astro";
+import RelatedLinks from "../components/RelatedLinks.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import { articlePath, backlinksFor, canonical, relatedFor, site } from "../lib/site";
+
+const { note, notes, headings = [] } = Astro.props as {
+  note: CollectionEntry<"writing">;
+  notes: CollectionEntry<"writing">[];
+  headings?: any[];
+};
+
+const related = relatedFor(note, notes);
+const backlinks = backlinksFor(note, notes);
+const title = `${note.data.title} | Chad Lagos`;
+const path = articlePath(note.id);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": note.data.title,
+  "description": note.data.description,
+  "author": {
+    "@type": "Person",
+    "name": "Chad Lagomarsino",
+    "alternateName": "Chad Lagos"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Chad Lagos",
+    "url": site.url
+  },
+  "url": canonical(path)
+};
+---
+
+<BaseLayout
+  title={title}
+  description={note.data.description}
+  path={path}
+  current="writing"
+  noindex={note.data.noindex}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <main class="page-shell">
+    <ArticleHeader
+      title={note.data.title}
+      description={note.data.description}
+      status={note.data.status}
+      tags={note.data.tags}
+    />
+    <TableOfContents headings={headings} />
+    <section class="section section--ruled">
+      <article class="container article-body">
+        <slot />
+      </article>
+    </section>
+    <RelatedLinks title="Related notes" notes={related} />
+    <RelatedLinks title="Referenced by" notes={backlinks} />
+  </main>
+</BaseLayout>

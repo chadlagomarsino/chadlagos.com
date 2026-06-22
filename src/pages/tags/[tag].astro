@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { articlePath, publicWriting, statusLabels, tagSlug } from "../../lib/site";
+
+type WritingNote = CollectionEntry<"writing">;
+
+export async function getStaticPaths() {
+  const notes = publicWriting(await getCollection("writing"));
+  const tags = new Map<string, { name: string; notes: WritingNote[] }>();
+
+  for (const note of notes) {
+    for (const tag of note.data.tags) {
+      const slug = tagSlug(tag);
+      const existing = tags.get(slug) || { name: tag, notes: [] as WritingNote[] };
+      existing.notes.push(note);
+      tags.set(slug, existing);
+    }
+  }
+
+  return [...tags.entries()].map(([slug, value]) => ({
+    params: { tag: slug },
+    props: value
+  }));
+}
+
+const { name, notes } = Astro.props;
+const description = `Articles and notes tagged with ${name}.`;
+---
+
+<BaseLayout title={`${name} | Chad Lagos`} description={description} path={`/tags/${tagSlug(name)}/`}>
+  <main class="page-shell">
+    <section class="page-hero section">
+      <div class="container page-hero__inner">
+        <p class="eyebrow">Tag</p>
+        <h1>{name}</h1>
+        <p class="page-hero__lede">Writing and policy notes tagged with {name}.</p>
+      </div>
+    </section>
+    <section class="section section--ruled">
+      <div class="container tag-results">
+        {notes.map((note: WritingNote) => (
+          <article class="tag-result-card">
+            <p class="backlink-meta">{statusLabels[note.data.status]}</p>
+            <h2><a href={articlePath(note.id)} data-preview-id={note.id}>{note.data.title}</a></h2>
+            <p>{note.data.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

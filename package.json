@@ -4,9 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "lint": "node scripts/check.mjs",
-    "typecheck": "node scripts/check.mjs",
-    "preview": "python3 -m http.server 4173 -d dist"
+    "dev": "astro dev",
+    "build": "astro build",
+    "lint": "astro check",
+    "typecheck": "astro check",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "typescript": "^6.0.3"
   }
 }

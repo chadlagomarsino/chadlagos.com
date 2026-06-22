@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CTASection from "../../components/CTASection.astro";
+
+const description = "Responsible AI consulting from Chad Lagos, the public consulting and product brand of Chad Lagomarsino. Practical support for AI workflow design, governance, documentation, and rollout planning.";
+---
+
+<BaseLayout title="AI Consulting | Chad Lagos" description={description} path="/consulting/" current="consulting">
+  <main class="page-shell">
+    <section class="page-hero section" id="overview">
+      <div class="container page-hero__inner">
+        <p class="eyebrow">AI Consulting</p>
+        <h1>Responsible AI adoption. <a class="heading-anchor" href="#overview" aria-label="Link to overview">#</a></h1>
+        <p class="page-hero__lede">
+          Practical support for teams adopting AI in real workflows, with attention
+          to privacy, review, governance, documentation, and rollout.
+        </p>
+        <aside class="sidenote sidenote--margin" aria-label="Responsible AI clarification">
+          Responsible AI here means inspectable decisions, constrained data use,
+          clear review paths, and tools that preserve human judgment.
+        </aside>
+      </div>
+    </section>
+
+    <nav class="on-this-page" aria-label="On this page">
+      <div class="container on-this-page__inner">
+        <span>On this page</span>
+        <a href="#overview">Overview</a>
+        <a href="#work">What this includes</a>
+        <a href="#boundaries">Boundaries</a>
+        <a href="#related">Related</a>
+      </div>
+    </nav>
+
+    <section class="section section--ruled" id="work">
+      <div class="container detail-section">
+        <div>
+          <p class="eyebrow">Work</p>
+          <h2>AI workflow design that people can actually use. <a class="heading-anchor" href="#work" aria-label="Link to work">#</a></h2>
+        </div>
+        <div class="section-stack">
+          <details class="disclosure" open>
+            <summary>What responsible AI adoption includes</summary>
+            <div>
+              <p>Use-case scoping, data boundaries, user profiles, review expectations, documentation, evaluation criteria, and rollout planning.</p>
+            </div>
+          </details>
+          <details class="disclosure">
+            <summary>How I approach AI workflow design</summary>
+            <div>
+              <p>I start from existing workflows, identify where AI changes risk or responsibility, then design artifacts teams can maintain after the initial project.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="boundaries">
+      <div class="container note-panel">
+        <p class="eyebrow">Boundaries</p>
+        <p>
+          I do not provide legal advice, formal regulatory guidance, security
+          audits, or compliance certification. I can help teams clarify operating
+          assumptions, documentation, and review practices for responsible AI use.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--compact section--ruled" id="related">
+      <div class="container related-notes">
+        <div>
+          <p class="eyebrow">Related notes</p>
+          <h2>Consulting in context. <a class="heading-anchor" href="#related" aria-label="Link to related notes">#</a></h2>
+        </div>
+        <ol class="backlink-list">
+          <li class="backlink-card">
+            <p class="backlink-meta">Working note</p>
+            <a href="/writing/what-makes-ai-ethical/" data-preview-id="what-makes-ai-ethical">What makes AI ethical?</a>
+            <p class="backlink-context">A practical lens for human judgment, privacy, accountability, learning, and trust.</p>
+          </li>
+          <li class="backlink-card">
+            <p class="backlink-meta">Planned note</p>
+            <a href="/writing/privacy-preserving-ai-by-default/" data-preview-id="privacy-preserving-ai-by-default">Privacy-preserving AI by default</a>
+            <p class="backlink-context">AI systems should minimize data exposure before relying on promises.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <CTASection />
+  </main>
+</BaseLayout>

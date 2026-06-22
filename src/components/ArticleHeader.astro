@@ -1,0 +1,16 @@
+---
+import TagList from "./TagList.astro";
+import { statusLabels } from "../lib/site";
+
+const { title, description, status, tags = [] } = Astro.props;
+---
+
+<header class="page-hero section note-page">
+  <div class="container note-page__inner">
+    <p class="eyebrow">Writing &amp; Policy</p>
+    <h1>{title}</h1>
+    <p class="page-hero__lede">{description}</p>
+    <span class="status-pill">{statusLabels[status] || status}</span>
+    <TagList tags={tags} />
+  </div>
+</header>

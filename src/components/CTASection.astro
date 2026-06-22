@@ -1,0 +1,20 @@
+---
+const {
+  eyebrow = "Responsible adoption",
+  title = "Building or adopting AI responsibly?",
+  copy = "I work with teams that want useful AI systems, clearer workflows, and practical governance without sacrificing privacy, human judgment, or institutional trust.",
+  href = "/about/#contact",
+  label = "Start a conversation →"
+} = Astro.props;
+---
+
+<section class="section section--compact">
+  <div class="container cta-section">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      <p>{copy}</p>
+    </div>
+    <a class="button button--primary" href={href} data-preview-id="contact">{label}</a>
+  </div>
+</section>

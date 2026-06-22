@@ -1,0 +1,15 @@
+---
+const { headings = [] } = Astro.props;
+const visible = headings.filter((heading: any) => heading.depth === 2);
+---
+
+{visible.length > 0 && (
+  <nav class="on-this-page" aria-label="On this page">
+    <div class="container on-this-page__inner">
+      <span>On this page</span>
+      {visible.map((heading: any) => (
+        <a href={`#${heading.slug}`}>{heading.text}</a>
+      ))}
+    </div>
+  </nav>
+)}

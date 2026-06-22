@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const description = "About and contact information for Chad Lagos, the public consulting, product, and policy brand of Chad Lagomarsino.";
+---
+
+<BaseLayout title="About & Contact | Chad Lagos" description={description} path="/about/" current="about">
+  <main class="page-shell">
+    <section class="page-hero section">
+      <div class="container page-hero__inner">
+        <p class="eyebrow">About</p>
+        <h1>About Chad.</h1>
+        <p class="page-hero__lede">
+          Chad Lagos is the public-facing consulting, product, and writing brand
+          of Chad Lagomarsino.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--ruled">
+      <div class="container split-layout">
+        <div class="section-heading section-heading--compact">
+          <p class="eyebrow">Identity</p>
+          <h2>One person, one professional umbrella.</h2>
+        </div>
+        <div class="copy-stack">
+          <p>
+            Chad Lagos is the professional home for responsible AI consulting,
+            privacy-preserving product work, and public-interest technology
+            writing by Chad Lagomarsino.
+          </p>
+          <p>
+            The work sits between product, governance, learning, and practical
+            implementation. It is meant to be useful without overstating legal,
+            compliance, or regulatory authority.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--contact" id="contact">
+      <div class="container contact-panel">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Contact me.</h2>
+          <p>Reach out for responsible AI consulting, product collaboration, privacy-preserving tools, or relevant team opportunities.</p>
+        </div>
+        <a class="button button--primary" href="mailto:hello@chadlagos.com">hello@chadlagos.com</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,4 +1,6 @@
-/writing/ /policy/ 301
-/writing/* /policy/:splat 301
+/policy/ /writing/ 301
+/policy/* /writing/:splat 301
+/tools/ /products/ 301
+/tools/* /products/:splat 301
 /contact/ /about/#contact 301
 /contact/* /about/#contact 301
