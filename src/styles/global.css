@@ -635,7 +635,7 @@ h2:hover .heading-anchor,
 }
 
 .home-hero {
-  padding-block: clamp(38px, 6vw, 76px) clamp(28px, 4vw, 48px);
+  padding-block: clamp(34px, 5vw, 66px) clamp(20px, 3vw, 34px);
 }
 
 .home-hero__inner {
@@ -643,24 +643,22 @@ h2:hover .heading-anchor,
   gap: 18px;
 }
 
-.home-hero__eyebrow {
-  color: var(--color-maroon);
-  font-size: calc(clamp(13px, 1.4vw, 17px) * var(--font-scale));
-  font-weight: 850;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 .home-hero__title {
-  font-size: clamp(56px, 9.5vw, 124px);
+  font-size: clamp(52px, 8.8vw, 114px);
 }
 
 .home-hero__lede {
-  max-width: 920px;
+  max-width: var(--container-max);
   color: var(--color-text);
-  font-size: calc(clamp(28px, 4vw, 52px) * var(--font-scale));
+  font-size: calc(clamp(27px, 2.75vw, 38px) * var(--font-scale));
   line-height: 1.12;
+}
+
+.home-hero__summary {
+  max-width: var(--container-max);
+  color: var(--color-muted);
+  font-size: calc(clamp(19px, 1.9vw, 25px) * var(--font-scale));
+  line-height: 1.36;
 }
 
 .home-hero__bridge {
@@ -679,7 +677,7 @@ h2:hover .heading-anchor,
 }
 
 .featured-work {
-  padding-block: clamp(42px, 6vw, 76px);
+  padding-block: clamp(22px, 4vw, 46px) clamp(42px, 6vw, 76px);
 }
 
 .featured-work__header,
@@ -695,6 +693,48 @@ h2:hover .heading-anchor,
   font-size: clamp(38px, 5.4vw, 72px);
 }
 
+.featured-work__nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--color-border);
+  background: var(--color-border);
+  gap: 1px;
+}
+
+.featured-work__nav a {
+  display: grid;
+  min-height: 58px;
+  align-content: center;
+  gap: 4px;
+  padding: 12px clamp(12px, 2vw, 24px);
+  background: var(--color-surface);
+  color: var(--color-heading);
+  font-family: var(--font-serif);
+  font-size: calc(clamp(18px, 1.8vw, 26px) * var(--font-scale));
+  font-weight: 700;
+  letter-spacing: 0;
+  text-align: left;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.featured-work__nav a span {
+  color: var(--color-bronze);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+}
+
+.featured-work__nav a:hover,
+.featured-work__nav a:focus-visible,
+.featured-work__nav a[aria-current="true"] {
+  background: var(--color-surface-strong);
+  color: var(--color-maroon-dark);
+  box-shadow: inset 0 -3px 0 var(--color-bronze-light);
+}
+
 .featured-work__grid {
   display: grid;
   gap: 1px;
@@ -705,11 +745,31 @@ h2:hover .heading-anchor,
 .featured-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(180px, auto);
-  min-height: 260px;
+  min-height: 360px;
   align-items: end;
   gap: clamp(24px, 5vw, 72px);
-  padding: clamp(24px, 3.6vw, 42px);
+  padding: clamp(30px, 5vw, 64px);
   background: var(--color-surface-strong);
+}
+
+.featured-work--enhanced .featured-card {
+  animation: featured-panel-in 220ms ease both;
+}
+
+.featured-work--enhanced .featured-card[hidden] {
+  display: none;
+}
+
+@keyframes featured-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .featured-card--consulting,
@@ -767,6 +827,10 @@ h2:hover .heading-anchor,
   font-size: calc(15px * var(--font-scale));
   font-weight: 800;
   text-decoration-color: var(--color-bronze-light);
+}
+
+.featured-card__actions .featured-card__external::after {
+  content: none;
 }
 
 .practice-artifacts {
@@ -1816,6 +1880,7 @@ a .tag-chip:focus-visible {
   .concept-map,
   .concept-map__nodes,
   .detail-section,
+  .featured-work__nav,
   .featured-work__grid,
   .path-grid,
   .artifact-grid,
@@ -1900,10 +1965,17 @@ a .tag-chip:focus-visible {
     grid-template-columns: 1fr;
     min-height: 300px;
     align-items: start;
+    padding: clamp(24px, 7vw, 36px);
   }
 
   .featured-card__actions {
     justify-content: flex-start;
+  }
+
+  .featured-work__nav a {
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: calc(17px * var(--font-scale));
   }
 
   .compact-callout {

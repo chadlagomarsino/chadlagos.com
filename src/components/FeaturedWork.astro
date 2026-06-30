@@ -4,19 +4,26 @@ const { article } = Astro.props;
 
 <section class="featured-work section section--ruled" id="featured-work" aria-labelledby="featured-work-heading">
   <div class="container">
-    <div class="featured-work__header">
-      <p class="eyebrow">Featured work</p>
-      <h2 id="featured-work-heading">Featured work.</h2>
-      <p>
-        Three entry points into the work: responsible AI consulting,
-        privacy-preserving tools, and writing on public-interest technology.
-      </p>
-    </div>
+    <h2 class="visually-hidden" id="featured-work-heading">Featured work</h2>
 
-    <div class="featured-work__grid">
-      <article class="featured-card featured-card--consulting">
+    <nav class="featured-work__nav" aria-label="Featured work items">
+      <a href="#featured-consulting" data-featured-tab="consulting" aria-current="true">
+        <span>Consulting</span>
+        Client case study
+      </a>
+      <a href="#featured-tools" data-featured-tab="tools">
+        <span>Tools</span>
+        SlangShot
+      </a>
+      <a href="#featured-writing" data-featured-tab="writing">
+        <span>Writing &amp; Policy</span>
+        Ethical AI note
+      </a>
+    </nav>
+
+    <div class="featured-work__grid" data-featured-work>
+      <article class="featured-card featured-card--consulting" id="featured-consulting" data-featured-panel="consulting">
         <div>
-          <p class="featured-card__eyebrow">Consulting</p>
           <p class="featured-card__status">Coming soon</p>
           <h3 class="featured-card__title">Client case study</h3>
           <p class="featured-card__body">
@@ -27,9 +34,8 @@ const { article } = Astro.props;
         <a class="text-link" href="/consulting/" data-preview-id="consulting">View consulting &rarr;</a>
       </article>
 
-      <article class="featured-card featured-card--tools">
+      <article class="featured-card featured-card--tools" id="featured-tools" data-featured-panel="tools">
         <div>
-          <p class="featured-card__eyebrow">Tools</p>
           <h3 class="featured-card__title">SlangShot</h3>
           <p class="featured-card__body">
             A privacy-conscious language-learning assistant for understanding
@@ -37,14 +43,12 @@ const { article } = Astro.props;
           </p>
         </div>
         <div class="featured-card__actions">
-          <a class="text-link" href="https://slangshot.app/" data-preview-id="slangshot">Visit SlangShot &rarr;</a>
-          <a href="/products/" data-preview-id="products">View tools &rarr;</a>
+          <a class="text-link featured-card__external" href="https://slangshot.app/" data-preview-id="slangshot">Visit SlangShot</a>
         </div>
       </article>
 
-      <article class="featured-card featured-card--writing">
+      <article class="featured-card featured-card--writing" id="featured-writing" data-featured-panel="writing">
         <div>
-          <p class="featured-card__eyebrow">Writing &amp; Policy</p>
           <h3 class="featured-card__title">{article.data.title}</h3>
           <p class="featured-card__body">
             A working policy note on human judgment, privacy, accountability,
